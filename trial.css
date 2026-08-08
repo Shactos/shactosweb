@@ -27,7 +27,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Background Particle Canvas */
 #particle-canvas {
   position: fixed;
   top: 0;
@@ -39,7 +38,6 @@ body {
   opacity: 0.25;
 }
 
-/* MAIN APP LAYOUT */
 .spotify-app {
   display: flex;
   height: calc(100vh - 90px);
@@ -47,7 +45,6 @@ body {
   z-index: 1;
 }
 
-/* SIDEBAR */
 .sidebar {
   width: 260px;
   background-color: var(--sp-black);
@@ -138,17 +135,15 @@ body {
   color: var(--sp-white);
 }
 
-/* MAIN CONTENT DASHBOARD */
 .main-content {
   flex: 1;
-  background: linear-gradient(180deg, #22123b 0%, var(--sp-dark-base) 400px);
+  background: linear-gradient(180deg, #1e3264 0%, var(--sp-dark-base) 400px);
   overflow-y: auto;
   border-radius: 8px;
   margin: 8px 8px 0 0;
   padding: 0 32px 40px;
 }
 
-/* TOPBAR */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -193,7 +188,6 @@ body {
   font-size: 0.85rem;
 }
 
-/* HERO BANNER */
 .hero-banner {
   display: flex;
   align-items: flex-end;
@@ -207,14 +201,14 @@ body {
   width: 220px;
   height: 220px;
   border-radius: 8px;
-  overflow: hidden;
+  background-color: #282828;
+  display: grid;
+  place-items: center;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
 }
 
-.cover-art {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.album-placeholder-hero {
+  font-size: 5rem;
 }
 
 .play-hero-btn {
@@ -245,7 +239,7 @@ body {
 }
 
 .artist-name {
-  font-size: 4.5rem;
+  font-size: 4rem;
   font-weight: 900;
   margin: 6px 0;
   letter-spacing: -2px;
@@ -274,11 +268,12 @@ body {
   padding: 12px 28px;
   border-radius: 30px;
   font-weight: 700;
-  text-decoration: none;
   font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  border: none;
+  cursor: pointer;
   transition: transform 0.2s ease;
 }
 
@@ -289,6 +284,7 @@ body {
 
 .spotify-btn.secondary {
   border: 1px solid var(--sp-text-sub);
+  background: transparent;
   color: var(--sp-white);
 }
 
@@ -296,23 +292,6 @@ body {
   transform: scale(1.05);
 }
 
-.social-links {
-  display: flex;
-  gap: 12px;
-  margin-left: 10px;
-}
-
-.social-links a {
-  color: var(--sp-text-sub);
-  font-size: 1.2rem;
-  transition: color 0.2s ease;
-}
-
-.social-links a:hover {
-  color: var(--sp-white);
-}
-
-/* SECTION COMMONS */
 .section-space {
   margin-bottom: 48px;
 }
@@ -331,7 +310,6 @@ body {
   font-size: 0.9rem;
 }
 
-/* TRACKLIST / DISCOGRAPHY */
 .tracklist {
   display: flex;
   flex-direction: column;
@@ -344,6 +322,7 @@ body {
   padding: 10px 16px;
   border-radius: 4px;
   transition: background-color 0.2s ease;
+  cursor: pointer;
 }
 
 .track-row:hover {
@@ -380,7 +359,6 @@ body {
   font-size: 0.85rem;
 }
 
-/* EQUALIZER GRID */
 .eq-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -419,7 +397,6 @@ body {
   transition: width 1.2s cubic-bezier(0.1, 0.5, 0.1, 1);
 }
 
-/* ALBUM GRID */
 .album-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -431,6 +408,7 @@ body {
   padding: 16px;
   border-radius: 8px;
   transition: background-color 0.3s ease;
+  cursor: pointer;
 }
 
 .album-card:hover {
@@ -483,42 +461,6 @@ body {
 .album-card p {
   color: var(--sp-text-sub);
   font-size: 0.8rem;
-  margin-bottom: 10px;
-}
-
-.album-link {
-  color: var(--sp-green);
-  font-size: 0.8rem;
-  text-decoration: none;
-  font-weight: 700;
-}
-
-/* CONTACT BANNER */
-.contact-banner {
-  background: linear-gradient(135deg, #1e3264 0%, #000 100%);
-  padding: 36px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.contact-banner .tag {
-  color: var(--sp-green);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.contact-banner h2 {
-  font-size: 1.8rem;
-  margin: 6px 0;
-}
-
-.contact-banner p {
-  color: var(--sp-text-sub);
-  font-size: 0.9rem;
 }
 
 .spotify-footer {
@@ -529,7 +471,6 @@ body {
   border-top: 1px solid var(--sp-border);
 }
 
-/* NOW PLAYING BAR */
 .now-playing-bar {
   position: fixed;
   bottom: 0;
@@ -552,11 +493,14 @@ body {
   width: 30%;
 }
 
-.np-thumb {
+.np-thumb-placeholder {
   width: 56px;
   height: 56px;
+  background-color: #282828;
   border-radius: 4px;
-  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
 }
 
 .np-title {
@@ -656,11 +600,9 @@ body {
   max-width: 150px;
 }
 
-/* RESPONSIVE */
 @media (max-width: 900px) {
   .sidebar { display: none; }
   .spotify-app { height: calc(100vh - 90px); }
-  .artist-name { font-size: 3rem; }
+  .artist-name { font-size: 2.5rem; }
   .hero-banner { flex-direction: column; align-items: flex-start; }
-  .contact-banner { flex-direction: column; align-items: flex-start; }
 }
