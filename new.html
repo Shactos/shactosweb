@@ -3,215 +3,258 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shactos | Web Designer & Gaming Creator</title>
+  <title>Shactos | Spotify Creator Edition</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="trial.css">
 </head>
-
 <body>
-
-  <div class="cursor-dot"></div>
-  <div class="cursor-outline"></div>
 
   <canvas id="particle-canvas"></canvas>
 
-  <header class="header">
-    <a href="#home" class="logo">SHACT<span>OS</span>.</a>
+  <div class="spotify-app">
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fa-brands fa-spotify"></i>
+        <span>SHACTOS<span>.fm</span></span>
+      </div>
 
-    <nav class="navbar">
-      <a href="#home"><i class="fa-solid fa-house menu-icon"></i><span class="menu-text">Home</span></a>
-      <a href="#about"><i class="fa-solid fa-star menu-icon"></i><span class="menu-text">About</span></a>
-      <a href="#skills"><i class="fa-solid fa-gear menu-icon"></i><span class="menu-text">Skills</span></a>
-      <a href="#work"><i class="fa-solid fa-shapes menu-icon"></i><span class="menu-text">My Work</span></a>
-      <a href="#contact"><i class="fa-solid fa-envelope menu-icon"></i><span class="menu-text">Contact</span></a>
-    </nav>
-  </header>
+      <nav class="nav-group">
+        <a href="#home" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#about" class="nav-item"><i class="fa-solid fa-record-vinyl"></i> Discography</a>
+        <a href="#skills" class="nav-item"><i class="fa-solid fa-sliders"></i> Equalizer</a>
+        <a href="#work" class="nav-item"><i class="fa-solid fa-compact-disc"></i> Albums</a>
+        <a href="#contact" class="nav-item"><i class="fa-solid fa-headset"></i> Connect</a>
+      </nav>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-text">
-        <p class="small-title">WELCOME TO MY DIGITAL WORLD</p>
+      <div class="library-widget">
+        <div class="lib-header">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>Your Library</span>
+        </div>
+        <ul class="playlist-list">
+          <li><i class="fa-solid fa-music"></i> Web Design Drops</li>
+          <li><i class="fa-solid fa-gamepad"></i> Gaming UI Hits</li>
+          <li><i class="fa-solid fa-palette"></i> Graphics Vault</li>
+        </ul>
+      </div>
+    </aside>
 
-        <h1>I Create <span class="typing-text">Epic</span><br>Websites & Graphics.</h1>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="nav-arrows">
+          <button class="arrow-btn"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="arrow-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="user-profile">
+          <span class="badge">VERIFIED ARTIST</span>
+          <span class="username">Daniel Dylan</span>
+        </div>
+      </header>
 
-        <p class="hero-description">
-          I am Daniel Dylan Shactos, a creative web designer, gaming lover,
-          and graphics designer from Uganda. I design modern digital
-          experiences that feel bold, smooth, and unforgettable.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#work" class="btn">Explore My Work →</a>
-          <a href="#contact" class="btn btn-outline">Contact Me</a>
+      <section class="hero-banner" id="home">
+        <div class="hero-art">
+          <div class="album-cover-wrapper">
+            <img src="Playstation.jpg" alt="Shactos Controller Art" class="cover-art">
+            <button class="play-hero-btn" id="heroPlayBtn"><i class="fa-solid fa-play"></i></button>
+          </div>
         </div>
 
-        <div class="social-icons">
-          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <div class="hero-details">
+          <span class="verified-tag"><i class="fa-solid fa-circle-check"></i> Verified Creator</span>
+          <h1 class="artist-name">SHACTOS</h1>
+          <p class="stats">1,280,450 monthly listeners • Kampala, Uganda</p>
+          <p class="bio-text">
+            Crafting high-octane web design, dynamic gaming UIs, and vector graphics. 
+            Designing digital experiences that hit like a heavy bass drop.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="spotify-btn primary"><i class="fa-solid fa-play"></i> Stream Projects</a>
+            <a href="#contact" class="spotify-btn secondary">Collaborate</a>
+            <div class="social-links">
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-github"></i></a>
+              <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="hero-art">
-        <div class="glow glow-one"></div>
-        <div class="glow glow-two"></div>
-
-        <div class="gaming-card">
-          <div class="card-top">
-            <span class="live-dot"></span>
-            <span>CREATIVE MODE</span>
-            <span>🎮</span>
-          </div>
-
-          <img src="Playstation.jpg" alt="Gaming controller" class="controller-image">
-
-          <p>DESIGN • PLAY • CREATE</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="about section-space" id="about">
-      <div class="section-heading">
-        <p>ABOUT ME</p>
-        <h2>Creative Mind. <span>Digital Builder.</span></h2>
-      </div>
-
-      <div class="about-grid">
-        <article class="about-box about-main">
-          <div class="big-icon">💻</div>
-          <h3>Web Designer</h3>
-          <p>I create responsive websites using HTML and CSS. I enjoy making websites look modern, professional, and exciting.</p>
-        </article>
-
-        <article class="about-box">
-          <div class="big-icon">🎮</div>
-          <h3>Gaming Lover</h3>
-          <p>Games inspire my creativity. I enjoy racing games, action games, and designing gaming-style websites.</p>
-        </article>
-
-        <article class="about-box">
-          <div class="big-icon">🎨</div>
-          <h3>Graphics Designer</h3>
-          <p>I design posters, social media graphics, banners, logos, and creative digital artwork.</p>
-        </article>
-
-        <article class="about-box quote-box">
-          <p>“Every great design starts with an idea and becomes powerful through creativity.”</p>
-          <strong>— Shactos</strong>
-        </article>
-      </div>
-    </section>
-
-    <section class="skills section-space" id="skills">
-      <div class="section-heading">
-        <p>MY SKILLS</p>
-        <h2>Things I Love <span>Creating.</span></h2>
-      </div>
-
-      <div class="skills-grid">
-        <article class="skill-card">
-          <div class="skill-header">
-            <div class="skill-icon">HTML</div>
-            <span class="skill-percent">85%</span>
-          </div>
-          <h3>HTML</h3>
-          <p>Building clean, search-optimized structure and markup.</p>
-          <div class="skill-line"><span class="html-line" data-width="85%"></span></div>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-header">
-            <div class="skill-icon">CSS</div>
-            <span class="skill-percent">82%</span>
-          </div>
-          <h3>CSS & Styling</h3>
-          <p>Creating dynamic layouts, animations, and responsive designs.</p>
-          <div class="skill-line"><span class="css-line" data-width="82%"></span></div>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-header">
-            <div class="skill-icon">ART</div>
-            <span class="skill-percent">80%</span>
-          </div>
-          <h3>Graphic Design</h3>
-          <p>Designing posters, logos, banners, and digital assets.</p>
-          <div class="skill-line"><span class="design-line" data-width="80%"></span></div>
-        </article>
-
-        <article class="skill-card">
-          <div class="skill-header">
-            <div class="skill-icon">GAME</div>
-            <span class="skill-percent">88%</span>
-          </div>
-          <h3>Gaming UI</h3>
-          <p>Infusing gaming neon aesthetic and interaction into web assets.</p>
-          <div class="skill-line"><span class="game-line" data-width="88%"></span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="work section-space" id="work">
-      <div class="section-heading">
-        <p>PORTFOLIO</p>
-        <h2>My Latest <span>Creative Work.</span></h2>
-      </div>
-
-      <div class="work-grid">
-        <article class="work-card featured-work">
-          <div class="work-number">01</div>
-          <div class="big-icon">🏫</div>
-          <h3>School Website Concept</h3>
-          <p>A modern educational web portal designed for accessibility and clarity.</p>
-          <div class="card-action">
-            <span>HTML • CSS</span>
-            <a href="#" class="view-btn">View Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <div class="work-number">02</div>
-          <div class="big-icon">🏎️</div>
-          <h3>Racing Game UI</h3>
-          <p>A fast-paced interactive UI layout for automotive gaming portals.</p>
-          <div class="card-action">
-            <span>Gaming • UI Design</span>
-            <a href="#" class="view-btn">View Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-          </div>
-        </article>
-
-        <article class="work-card">
-          <div class="work-number">03</div>
-          <div class="big-icon">🖼️</div>
-          <h3>Graphics & Branding Poster</h3>
-          <p>Creative brand visual campaigns built for digital social channels.</p>
-          <div class="card-action">
-            <span>Graphics • Branding</span>
-            <a href="#" class="view-btn">View Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact section-space" id="contact">
-      <div class="contact-box">
-        <div>
-          <p class="small-title">LET'S CREATE SOMETHING COOL</p>
-          <h2>Have a project in mind?</h2>
-          <p>Need a website, gaming design, poster, or graphics? Send me a message.</p>
+      <section class="section-space" id="about">
+        <div class="section-header">
+          <h2>Artist Overview</h2>
+          <span>Popular releases & creative disciplines</span>
         </div>
 
-        <a class="btn" href="mailto:your-email@example.com">Email Me ✉</a>
-      </div>
-    </section>
-  </main>
+        <div class="tracklist">
+          <div class="track-row">
+            <span class="track-num">1</span>
+            <div class="track-title-block">
+              <div class="track-icon">💻</div>
+              <div>
+                <p class="track-name">Responsive Web Architecture</p>
+                <p class="track-artist">HTML5 • CSS3 • Clean Markup</p>
+              </div>
+            </div>
+            <span class="track-album">Core Development</span>
+            <span class="track-duration">3:45</span>
+          </div>
 
-  <footer>
-    <a href="#home" class="logo">SHACT<span>OS</span>.</a>
-    <p>Designed and built by Daniel Dylan Shactos.</p>
-    <p class="footer-small">Web Design • Gaming • Graphics Design</p>
-  </footer>
+          <div class="track-row">
+            <span class="track-num">2</span>
+            <div class="track-title-block">
+              <div class="track-icon">🎮</div>
+              <div>
+                <p class="track-name">Gaming UI & Interaction</p>
+                <p class="track-artist">HUD Design • Neon Aesthetics</p>
+              </div>
+            </div>
+            <span class="track-album">Cyber Dynamics</span>
+            <span class="track-duration">4:12</span>
+          </div>
+
+          <div class="track-row">
+            <span class="track-num">3</span>
+            <div class="track-title-block">
+              <div class="track-icon">🎨</div>
+              <div>
+                <p class="track-name">Vector & Brand Graphics</p>
+                <p class="track-artist">Posters • Logos • Banners</p>
+              </div>
+            </div>
+            <span class="track-album">Visual Arts</span>
+            <span class="track-duration">2:58</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-space" id="skills">
+        <div class="section-header">
+          <h2>Master Equalizer</h2>
+          <span>Production skill frequencies</span>
+        </div>
+
+        <div class="eq-grid">
+          <div class="eq-card">
+            <div class="eq-header">
+              <span class="eq-label">HTML5 Structure</span>
+              <span class="eq-val">85 dB</span>
+            </div>
+            <div class="eq-track"><div class="eq-fill" data-width="85%"></div></div>
+          </div>
+
+          <div class="eq-card">
+            <div class="eq-header">
+              <span class="eq-label">CSS & Styling</span>
+              <span class="eq-val">82 dB</span>
+            </div>
+            <div class="eq-track"><div class="eq-fill" data-width="82%"></div></div>
+          </div>
+
+          <div class="eq-card">
+            <div class="eq-header">
+              <span class="eq-label">Graphic Design</span>
+              <span class="eq-val">80 dB</span>
+            </div>
+            <div class="eq-track"><div class="eq-fill" data-width="80%"></div></div>
+          </div>
+
+          <div class="eq-card">
+            <div class="eq-header">
+              <span class="eq-label">Gaming UI Design</span>
+              <span class="eq-val">88 dB</span>
+            </div>
+            <div class="eq-track"><div class="eq-fill" data-width="88%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-space" id="work">
+        <div class="section-header">
+          <h2>Featured Discography</h2>
+          <span>Top-charting projects</span>
+        </div>
+
+        <div class="album-grid">
+          <article class="album-card">
+            <div class="album-img-wrapper">
+              <div class="album-placeholder-icon">🏫</div>
+              <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+            </div>
+            <h3>School Web Portal</h3>
+            <p>2026 • Full Website Concept</p>
+            <a href="#" class="album-link">Stream Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+
+          <article class="album-card">
+            <div class="album-img-wrapper">
+              <div class="album-placeholder-icon">🏎️</div>
+              <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+            </div>
+            <h3>Racing Game UI</h3>
+            <p>2026 • Interactive HUD layout</p>
+            <a href="#" class="album-link">Stream Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+
+          <article class="album-card">
+            <div class="album-img-wrapper">
+              <div class="album-placeholder-icon">🖼️</div>
+              <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+            </div>
+            <h3>Branding Campaign</h3>
+            <p>2026 • Vector Art & Posters</p>
+            <a href="#" class="album-link">Stream Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-space" id="contact">
+        <div class="contact-banner">
+          <div>
+            <span class="tag">NOW BOOKING DATES</span>
+            <h2>Have a feature or project in mind?</h2>
+            <p>Direct message Shactos for collaborations, web contracts, or custom design work.</p>
+          </div>
+          <a href="mailto:your-email@example.com" class="spotify-btn primary"><i class="fa-solid fa-envelope"></i> Send Email</a>
+        </div>
+      </section>
+
+      <footer class="spotify-footer">
+        <p>© 2026 Daniel Dylan Shactos • Built with Spotify Engine Aesthetics</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="now-playing-bar">
+    <div class="np-track-info">
+      <img src="Playstation.jpg" alt="Track thumbnail" class="np-thumb">
+      <div>
+        <p class="np-title">Shactos Portfolio Experience</p>
+        <p class="np-artist">Daniel Dylan Shactos</p>
+      </div>
+      <button class="like-btn"><i class="fa-regular fa-heart"></i></button>
+    </div>
+
+    <div class="np-controls">
+      <div class="control-buttons">
+        <button><i class="fa-solid fa-shuffle"></i></button>
+        <button><i class="fa-solid fa-backward-step"></i></button>
+        <button class="play-main-btn" id="globalPlayBtn"><i class="fa-solid fa-play"></i></button>
+        <button><i class="fa-solid fa-forward-step"></i></button>
+        <button><i class="fa-solid fa-repeat"></i></button>
+      </div>
+      <div class="progress-container">
+        <span class="time-curr">1:24</span>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <span class="time-total">3:45</span>
+      </div>
+    </div>
+
+    <div class="np-volume">
+      <i class="fa-solid fa-volume-high"></i>
+      <div class="volume-bar"><div class="volume-fill"></div></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
