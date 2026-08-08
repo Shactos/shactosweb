@@ -1,81 +1,100 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================
-  // 1. Dynamic Typing Effect for Hero Header
+  // 1. Play / Pause Control Toggle Simulation
   // ==========================================
-  const dynamicText = document.querySelector('.typing-text');
-  if (dynamicText) {
-    const words = ['Epic', 'Modern', 'Gaming', 'Dynamic', 'Bold'];
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+  const globalPlayBtn = document.getElementById('globalPlayBtn');
+  const heroPlayBtn = document.getElementById('heroPlayBtn');
+  let isPlaying = false;
 
-    function typeEffect() {
-      const currentWord = words[wordIndex];
+  function togglePlayState() {
+    isPlaying = !isPlaying;
+    const iconClass = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
 
-      if (isDeleting) {
-        dynamicText.textContent = currentWord.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        dynamicText.textContent = currentWord.substring(0, charIndex + 1);
-        charIndex++;
+    if (globalPlayBtn) globalPlayBtn.querySelector('i').className = iconClass;
+    if (heroPlayBtn) heroPlayBtn.querySelector('i').className = iconClass;
+  }
+
+  if (globalPlayBtn) globalPlayBtn.addEventListener('click', togglePlayState);
+  if (heroPlayBtn) heroPlayBtn.addEventListener('click', togglePlayState);
+
+  // ==========================================
+  // 2. Animated Particle Background
+  // ==========================================
+  const canvas = document.getElementById('particle-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    let particlesArray = [];
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 1;
+        this.speedX = (Math.random() - 0.5) * 0.8;
+        this.speedY = (Math.random() - 0.5) * 0.8;
       }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
 
-      if (!isDeleting && charIndex === currentWord.length) {
-        isDeleting = true;
-        setTimeout(typeEffect, 1800);
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        setTimeout(typeEffect, 400);
-      } else {
-        setTimeout(typeEffect, isDeleting ? 60 : 120);
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = '#1db954';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
 
-    typeEffect();
+    function initParticles() {
+      particlesArray = [];
+      const particleCount = Math.floor((canvas.width * canvas.height) / 22000);
+      for (let i = 0; i < particleCount; i++) {
+        particlesArray.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
   }
 
   // ==========================================
-  // 2. Interactive 3D Card Tilt Effect
+  // 3. Scroll Trigger for Equalizer Skill Bars
   // ==========================================
-  const card = document.querySelector('.gaming-card');
-  if (card) {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
+  const eqFills = document.querySelectorAll('.eq-fill');
 
-      const rotateX = (-y / rect.height) * 18;
-      const rotateY = (x / rect.width) * 18;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) rotate(4deg)';
-    });
-  }
-
-  // ==========================================
-  // 3. Scroll Reveal Animations
-  // ==========================================
-  const elementsToAnimate = document.querySelectorAll('.about-box, .skill-card, .work-card, .section-heading');
-
-  elementsToAnimate.forEach((el) => el.classList.add('reveal'));
-
-  function revealOnScroll() {
-    elementsToAnimate.forEach((element) => {
+  function handleScrollAnimations() {
+    eqFills.forEach((fill) => {
       const windowHeight = window.innerHeight;
-      const elementTop = element.getBoundingClientRect().top;
-      const elementVisible = 80;
+      const elementTop = fill.getBoundingClientRect().top;
 
-      if (elementTop < windowHeight - elementVisible) {
-        element.classList.add('active');
+      if (elementTop < windowHeight - 50) {
+        const targetWidth = fill.getAttribute('data-width');
+        fill.style.width = targetWidth;
       }
     });
   }
 
-  window.addEventListener('scroll', revealOnScroll);
-  revealOnScroll();
+  window.addEventListener('scroll', handleScrollAnimations);
+  handleScrollAnimations();
 });
