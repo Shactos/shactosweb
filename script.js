@@ -1,10 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ==========================================
-  // 1. Play / Pause Control Toggle Simulation
-  // ==========================================
+  // Play / Pause State Control
   const globalPlayBtn = document.getElementById('globalPlayBtn');
   const heroPlayBtn = document.getElementById('heroPlayBtn');
+  const playAllBtn = document.getElementById('playAllBtn');
   let isPlaying = false;
 
   function togglePlayState() {
@@ -17,10 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (globalPlayBtn) globalPlayBtn.addEventListener('click', togglePlayState);
   if (heroPlayBtn) heroPlayBtn.addEventListener('click', togglePlayState);
+  if (playAllBtn) playAllBtn.addEventListener('click', togglePlayState);
 
-  // ==========================================
-  // 2. Animated Particle Background
-  // ==========================================
+  // Animated Background Particle System
   const canvas = document.getElementById('particle-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
@@ -78,9 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     animateParticles();
   }
 
-  // ==========================================
-  // 3. Scroll Trigger for Equalizer Skill Bars
-  // ==========================================
+  // Scroll Animations for Popularity Bars
   const eqFills = document.querySelectorAll('.eq-fill');
 
   function handleScrollAnimations() {
