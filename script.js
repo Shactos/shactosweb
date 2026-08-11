@@ -48,7 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
       }
       draw() {
-        ctx.fillStyle = '#1db954';
+        // Updated to Neon Cyan
+        ctx.fillStyle = '#00f3ff';
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
