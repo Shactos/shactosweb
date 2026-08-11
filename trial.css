@@ -1,13 +1,18 @@
 :root {
-  --sp-black: #000000;
-  --sp-dark-base: #121212;
-  --sp-card-bg: #181818;
-  --sp-card-hover: #282828;
-  --sp-green: #1db954;
-  --sp-green-hover: #1ed760;
-  --sp-white: #ffffff;
-  --sp-text-sub: #b3b3b3;
-  --sp-border: #282828;
+  /* Dark Charcoal & Surface Palette */
+  --app-bg-dark: #121214;
+  --app-card-bg: #1e1e24;
+  --app-card-hover: #2a2a34;
+  --app-border: #2d2d38;
+
+  /* Neon Accent Palette */
+  --app-neon-primary: #00f3ff;       /* Neon Cyan */
+  --app-neon-primary-hover: #33f6ff;
+  --app-neon-secondary: #ff007f;     /* Neon Magenta */
+
+  /* Text & Contrast */
+  --app-white: #ffffff;
+  --app-text-sub: #a0a0b2;
 }
 
 * {
@@ -21,8 +26,8 @@ html {
 }
 
 body {
-  background-color: var(--sp-black);
-  color: var(--sp-white);
+  background-color: var(--app-bg-dark);
+  color: var(--app-white);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   overflow-x: hidden;
 }
@@ -38,7 +43,7 @@ body {
   opacity: 0.25;
 }
 
-.spotify-app {
+.app-layout {
   display: flex;
   height: calc(100vh - 90px);
   position: relative;
@@ -47,11 +52,12 @@ body {
 
 .sidebar {
   width: 260px;
-  background-color: var(--sp-black);
+  background-color: var(--app-bg-dark);
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
   gap: 24px;
+  border-right: 1px solid var(--app-border);
 }
 
 .brand {
@@ -60,16 +66,17 @@ body {
   gap: 10px;
   font-size: 1.4rem;
   font-weight: 800;
-  color: var(--sp-white);
+  color: var(--app-white);
 }
 
 .brand i {
-  color: var(--sp-green);
+  color: var(--app-neon-primary);
   font-size: 1.8rem;
+  filter: drop-shadow(0 0 6px var(--app-neon-primary));
 }
 
 .brand span span {
-  color: var(--sp-green);
+  color: var(--app-neon-primary);
 }
 
 .nav-group {
@@ -79,7 +86,7 @@ body {
 }
 
 .nav-item {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.95rem;
@@ -90,7 +97,7 @@ body {
 }
 
 .nav-item:hover, .nav-item.active {
-  color: var(--sp-white);
+  color: var(--app-neon-primary);
 }
 
 .nav-item i {
@@ -98,14 +105,15 @@ body {
 }
 
 .library-widget {
-  background-color: var(--sp-dark-base);
+  background-color: var(--app-card-bg);
   border-radius: 8px;
   padding: 16px;
   flex: 1;
+  border: 1px solid var(--app-border);
 }
 
 .lib-header {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -121,7 +129,7 @@ body {
 }
 
 .playlist-list li {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -132,12 +140,12 @@ body {
 }
 
 .playlist-list li:hover {
-  color: var(--sp-white);
+  color: var(--app-white);
 }
 
 .main-content {
   flex: 1;
-  background: linear-gradient(180deg, #1e3264 0%, var(--sp-dark-base) 400px);
+  background: linear-gradient(180deg, #181824 0%, var(--app-bg-dark) 400px);
   overflow-y: auto;
   border-radius: 8px;
   margin: 8px 8px 0 0;
@@ -156,8 +164,8 @@ body {
 
 .arrow-btn {
   background: rgba(0, 0, 0, 0.7);
-  border: none;
-  color: var(--sp-white);
+  border: 1px solid var(--app-border);
+  color: var(--app-white);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -169,14 +177,15 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  background-color: rgba(0, 0, 0, 0.7);
+  background-color: rgba(30, 30, 36, 0.8);
+  border: 1px solid var(--app-border);
   padding: 4px 12px 4px 6px;
   border-radius: 23px;
 }
 
 .badge {
-  background-color: var(--sp-green);
-  color: var(--sp-black);
+  background-color: var(--app-neon-primary);
+  color: #000;
   font-size: 0.65rem;
   font-weight: 900;
   padding: 3px 8px;
@@ -201,14 +210,16 @@ body {
   width: 220px;
   height: 220px;
   border-radius: 8px;
-  background-color: #282828;
+  background-color: var(--app-card-bg);
   display: grid;
   place-items: center;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--app-border);
 }
 
 .album-placeholder-hero {
   font-size: 5rem;
+  color: var(--app-neon-primary);
 }
 
 .play-hero-btn {
@@ -218,22 +229,23 @@ body {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: var(--sp-green);
+  background-color: var(--app-neon-primary);
   border: none;
   font-size: 1.2rem;
-  color: var(--sp-black);
+  color: #000;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .play-hero-btn:hover {
   transform: scale(1.08);
-  background-color: var(--sp-green-hover);
+  background-color: var(--app-neon-primary-hover);
+  box-shadow: 0 0 25px rgba(0, 243, 255, 0.7);
 }
 
 .verified-tag {
-  color: #3d91ff;
+  color: var(--app-neon-primary);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -246,13 +258,13 @@ body {
 }
 
 .stats {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.9rem;
   font-weight: 600;
 }
 
 .bio-text {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   margin: 14px 0;
   max-width: 600px;
   line-height: 1.5;
@@ -264,7 +276,7 @@ body {
   gap: 18px;
 }
 
-.spotify-btn {
+.action-btn {
   padding: 12px 28px;
   border-radius: 30px;
   font-weight: 700;
@@ -274,22 +286,27 @@ body {
   gap: 8px;
   border: none;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.spotify-btn.primary {
-  background-color: var(--sp-green);
-  color: var(--sp-black);
+.action-btn.primary {
+  background-color: var(--app-neon-primary);
+  color: #000;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
 }
 
-.spotify-btn.secondary {
-  border: 1px solid var(--sp-text-sub);
+.action-btn.secondary {
+  border: 1px solid var(--app-text-sub);
   background: transparent;
-  color: var(--sp-white);
+  color: var(--app-white);
 }
 
-.spotify-btn:hover {
+.action-btn:hover {
   transform: scale(1.05);
+}
+
+.action-btn.primary:hover {
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
 }
 
 .section-space {
@@ -306,7 +323,7 @@ body {
 }
 
 .section-header span {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.9rem;
 }
 
@@ -326,11 +343,11 @@ body {
 }
 
 .track-row:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .track-num {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-weight: 700;
 }
 
@@ -342,6 +359,7 @@ body {
 
 .track-icon {
   font-size: 1.4rem;
+  color: var(--app-neon-primary);
 }
 
 .track-name {
@@ -350,12 +368,12 @@ body {
 }
 
 .track-artist {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.8rem;
 }
 
 .track-album, .track-duration {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.85rem;
 }
 
@@ -366,9 +384,10 @@ body {
 }
 
 .eq-card {
-  background-color: var(--sp-card-bg);
+  background-color: var(--app-card-bg);
   padding: 20px;
   border-radius: 8px;
+  border: 1px solid var(--app-border);
 }
 
 .eq-header {
@@ -380,12 +399,12 @@ body {
 }
 
 .eq-val {
-  color: var(--sp-green);
+  color: var(--app-neon-primary);
 }
 
 .eq-track {
   height: 8px;
-  background-color: #333;
+  background-color: #2d2d38;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -393,7 +412,7 @@ body {
 .eq-fill {
   height: 100%;
   width: 0%;
-  background-color: var(--sp-green);
+  background: linear-gradient(90deg, var(--app-neon-primary), var(--app-neon-secondary));
   transition: width 1.2s cubic-bezier(0.1, 0.5, 0.1, 1);
 }
 
@@ -404,21 +423,23 @@ body {
 }
 
 .album-card {
-  background-color: var(--sp-card-bg);
+  background-color: var(--app-card-bg);
   padding: 16px;
   border-radius: 8px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
   cursor: pointer;
+  border: 1px solid var(--app-border);
 }
 
 .album-card:hover {
-  background-color: var(--sp-card-hover);
+  background-color: var(--app-card-hover);
+  border-color: rgba(0, 243, 255, 0.3);
 }
 
 .album-img-wrapper {
   position: relative;
   aspect-ratio: 1;
-  background-color: #242424;
+  background-color: #121214;
   border-radius: 6px;
   display: grid;
   place-items: center;
@@ -427,6 +448,7 @@ body {
 
 .album-placeholder-icon {
   font-size: 3rem;
+  color: var(--app-text-sub);
 }
 
 .play-hover-btn {
@@ -436,14 +458,14 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: var(--sp-green);
+  background-color: var(--app-neon-primary);
   border: none;
-  color: var(--sp-black);
+  color: #000;
   font-size: 1rem;
   opacity: 0;
   transform: translateY(8px);
   cursor: pointer;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
   transition: all 0.3s ease;
 }
 
@@ -459,16 +481,16 @@ body {
 }
 
 .album-card p {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.8rem;
 }
 
-.spotify-footer {
+.app-footer {
   text-align: center;
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.8rem;
   padding-top: 20px;
-  border-top: 1px solid var(--sp-border);
+  border-top: 1px solid var(--app-border);
 }
 
 .now-playing-bar {
@@ -477,8 +499,8 @@ body {
   left: 0;
   width: 100%;
   height: 90px;
-  background-color: var(--sp-black);
-  border-top: 1px solid var(--sp-border);
+  background-color: var(--app-bg-dark);
+  border-top: 1px solid var(--app-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -496,11 +518,12 @@ body {
 .np-thumb-placeholder {
   width: 56px;
   height: 56px;
-  background-color: #282828;
+  background-color: var(--app-card-bg);
   border-radius: 4px;
   display: grid;
   place-items: center;
   font-size: 1.5rem;
+  border: 1px solid var(--app-border);
 }
 
 .np-title {
@@ -509,16 +532,21 @@ body {
 }
 
 .np-artist {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.75rem;
 }
 
 .like-btn {
   background: none;
   border: none;
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 1.1rem;
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.like-btn:hover {
+  color: var(--app-neon-secondary);
 }
 
 .np-controls {
@@ -538,24 +566,25 @@ body {
 .control-buttons button {
   background: none;
   border: none;
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 1rem;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .control-buttons button:hover {
-  color: var(--sp-white);
+  color: var(--app-white);
 }
 
 .play-main-btn {
-  background-color: var(--sp-white) !important;
-  color: var(--sp-black) !important;
+  background-color: var(--app-neon-primary) !important;
+  color: #000 !important;
   width: 32px;
   height: 32px;
   border-radius: 50%;
   display: grid;
   place-items: center;
+  box-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
 }
 
 .progress-container {
@@ -567,14 +596,14 @@ body {
 }
 
 .progress-container span {
-  color: var(--sp-text-sub);
+  color: var(--app-text-sub);
   font-size: 0.7rem;
 }
 
 .progress-bar, .volume-bar {
   flex: 1;
   height: 4px;
-  background-color: #4d4d4d;
+  background-color: #2d2d38;
   border-radius: 2px;
   overflow: hidden;
 }
@@ -582,13 +611,14 @@ body {
 .progress-fill {
   width: 30%;
   height: 100%;
-  background-color: var(--sp-white);
+  background: linear-gradient(90deg, var(--app-neon-primary), var(--app-neon-secondary));
+  box-shadow: 0 0 6px var(--app-neon-primary);
 }
 
 .volume-fill {
   width: 70%;
   height: 100%;
-  background-color: var(--sp-white);
+  background-color: var(--app-white);
 }
 
 .np-volume {
@@ -602,7 +632,7 @@ body {
 
 @media (max-width: 900px) {
   .sidebar { display: none; }
-  .spotify-app { height: calc(100vh - 90px); }
+  .app-layout { height: calc(100vh - 90px); }
   .artist-name { font-size: 2.5rem; }
   .hero-banner { flex-direction: column; align-items: flex-start; }
 }
