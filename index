@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SoundPulse | Web Player</title>
+  <title>JAMZ | Web Player</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="trial.css">
 </head>
@@ -11,11 +11,11 @@
 
   <canvas id="particle-canvas"></canvas>
 
-  <div class="spotify-app">
+  <div class="app-layout">
     <aside class="sidebar">
       <div class="brand">
-        <i class="fa-brands fa-spotify"></i>
-        <span>SOUND<span>PULSE</span></span>
+        <i class="fa-solid fa-compact-disc"></i>
+        <span>JAM<span>Z</span></span>
       </div>
 
       <nav class="nav-group">
@@ -67,8 +67,8 @@
           </p>
 
           <div class="hero-actions">
-            <button class="spotify-btn primary" id="playAllBtn"><i class="fa-solid fa-play"></i> Play All</button>
-            <button class="spotify-btn secondary"><i class="fa-regular fa-heart"></i> Save to Library</button>
+            <button class="action-btn primary" id="playAllBtn"><i class="fa-solid fa-play"></i> Play All</button>
+            <button class="action-btn secondary"><i class="fa-regular fa-heart"></i> Save to Library</button>
           </div>
         </div>
       </section>
@@ -198,8 +198,8 @@
         </div>
       </section>
 
-      <footer class="spotify-footer">
-        <p>© 2026 SoundPulse Web Player Platform</p>
+      <footer class="app-footer">
+        <p>© 2026 JAMZ Web Player Platform</p>
       </footer>
     </main>
   </div>
